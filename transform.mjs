@@ -13,6 +13,7 @@ export function transform(s) {
         sum += n * w;
         return name + ': ' + (n * w).toFixed(2) + ' kg'
     });
-    out.push('Total: ' + sum.toFixed(2) + ' kg', 'Remaining: ' + (Number(limit) - sum).toFixed(2) + ' kg');
+    const left = Math.round((Number(limit) - sum) * 100) / 100 + 0;
+    out.push('Total: ' + sum.toFixed(2) + ' kg', left < 0 ? 'Over by ' + (-left).toFixed(2) + ' kg' : 'Remaining: ' + left.toFixed(2) + ' kg');
     return out.join('\n')
 }
